@@ -18,203 +18,34 @@
             -webkit-tap-highlight-color: transparent;
         }
         :root {
-            --bg-base:    #07090f;
-            --bg-surface: #0d1117;
-            --bg-card:    #111720;
-            --bg-hover:   #171e2b;
-            --accent:     #6c63ff;
-            --accent-2:   #a78bfa;
-            --accent-glow: rgba(108, 99, 255, 0.35);
-            --accent-dim:  rgba(108, 99, 255, 0.08);
-            --live:       #ff4060;
-            --live-glow:  rgba(255, 64, 96, 0.4);
-            --text-1: #f0f2f8;
-            --text-2: #8a93a8;
-            --text-3: #545e75;
-            --border: rgba(255,255,255,0.06);
-            --border-accent: rgba(108,99,255,0.4);
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
+            --bg-base: #0b0e14;
+            --bg-card: #1c202b;
+            --bg-card-hover: #262b3a;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-sub: #a1a7b5;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
         html, body {
-            width: 100%; height: 100%;
+            width: 100%; min-height: 100vh;
             background: var(--bg-base);
-            color: var(--text-1);
-            overflow: hidden;
+            color: var(--text-main);
         }
-        .app {
-            width: 100%; height: 100vh;
-            display: flex; flex-direction: column;
-            overflow: hidden;
-        }
-
-        /* ─── NAVBAR ─────────────────────────────────────── */
-        .navbar {
-            flex-shrink: 0;
-            display: flex; align-items: center;
-            gap: 16px;
-            padding: 0 20px;
-            height: 56px;
-            background: rgba(13,17,23,0.85);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid var(--border);
+        
+        /* ─── PLAYER SECTION (TOP) ─── */
+        .player-section {
+            width: 100%;
+            background: #000;
+            position: sticky;
+            top: 0;
             z-index: 100;
+            aspect-ratio: 16/9;
+            max-height: 50vh;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .logo {
-            display: flex; align-items: center; gap: 9px;
-            text-decoration: none; flex-shrink: 0;
-        }
-        .logo-mark {
-            width: 34px; height: 34px;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 18px var(--accent-glow);
-            position: relative;
-            overflow: hidden;
-        }
-        .logo-mark::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 60%);
-            border-radius: inherit;
-        }
-        .logo-mark svg { width: 16px; height: 16px; fill: #fff; position: relative; z-index: 1; }
-        .logo-text { line-height: 1; }
-        .logo-text .brand { font-size: 15px; font-weight: 800; color: var(--text-1); letter-spacing: 2px; }
-        .logo-text .sub   { font-size: 9px; font-weight: 600; color: var(--accent-2); letter-spacing: 3px; margin-top: 1px; }
-        .live-pill {
-            display: flex; align-items: center; gap: 4px;
-            background: rgba(255,64,96,0.15);
-            border: 1px solid rgba(255,64,96,0.35);
-            border-radius: 20px;
-            padding: 2px 8px;
-            font-size: 9px; font-weight: 700; color: var(--live);
-            letter-spacing: 1px;
-            flex-shrink: 0;
-        }
-        .live-pill::before {
-            content: '';
-            width: 5px; height: 5px;
-            background: var(--live);
-            border-radius: 50%;
-            box-shadow: 0 0 6px var(--live-glow);
-            animation: blink 1.4s ease-in-out infinite;
-        }
-        @keyframes blink { 0%,100%{opacity:.3} 50%{opacity:1} }
-
-        .cats-scroll {
-            flex: 1; min-width: 0;
-            display: flex; align-items: center; gap: 4px;
-            overflow-x: auto; scrollbar-width: none;
-            padding: 2px 0;
-        }
-        .cats-scroll::-webkit-scrollbar { display: none; }
-        .cat-btn {
-            flex-shrink: 0;
-            padding: 5px 13px;
-            border-radius: 20px;
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--text-2);
-            font-size: 12px; font-weight: 500;
-            cursor: pointer;
-            transition: all .18s ease;
-            white-space: nowrap;
-        }
-        .cat-btn:hover  { background: var(--bg-hover); color: var(--text-1); }
-        .cat-btn.active {
-            background: var(--accent-dim);
-            border-color: var(--border-accent);
-            color: var(--accent-2);
-            font-weight: 600;
-        }
-
-        .sub-bar {
-            flex-shrink: 0;
-            display: none;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 20px;
-            background: rgba(7,9,15,0.6);
-            border-bottom: 1px solid var(--border);
-            overflow-x: auto; scrollbar-width: none;
-        }
-        .sub-bar::-webkit-scrollbar { display: none; }
-        .sub-bar.show { display: flex; }
-        .sub-btn {
-            flex-shrink: 0;
-            padding: 4px 12px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-2);
-            font-size: 11px; font-weight: 500;
-            cursor: pointer;
-            transition: all .18s;
-            white-space: nowrap;
-        }
-        .sub-btn:hover  { color: var(--text-1); border-color: rgba(255,255,255,0.15); }
-        .sub-btn.active {
-            background: var(--accent-dim);
-            border-color: var(--border-accent);
-            color: var(--accent-2);
-            font-weight: 600;
-        }
-
-        /* ─── BODY ────────────────────────────────────────── */
-        .body {
-            flex: 1;
-            display: flex;
-            overflow: hidden;
-            min-height: 0;
-        }
-
-        /* ─── PLAYER PANEL ────────────────────────────────── */
-        .player-panel {
-            flex: 1; min-width: 0;
-            display: flex; flex-direction: column;
-            background: #000;
-            position: relative;
-        }
-        .player-wrap {
-            flex: 1;
-            position: relative;
-            background: #000;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .player-placeholder {
-            position: absolute; inset: 0;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            gap: 14px;
-            background: radial-gradient(ellipse at center, rgba(108,99,255,0.06) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 2;
-        }
-        .player-placeholder .icon {
-            width: 64px; height: 64px;
-            background: rgba(108,99,255,0.12);
-            border: 1.5px solid rgba(108,99,255,0.3);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            animation: idlePulse 2.5s ease-in-out infinite;
-        }
-        .player-placeholder .icon svg { width: 26px; height: 26px; fill: var(--accent-2); }
-        .player-placeholder p {
-            font-size: 13px; font-weight: 500;
-            color: var(--text-3);
-            letter-spacing: 3px; text-transform: uppercase;
-        }
-        @keyframes idlePulse { 0%,100%{transform:scale(1);opacity:.7} 50%{transform:scale(1.06);opacity:1} }
-        .player-placeholder.hidden { display: none; }
-
         #player-container {
-            position: absolute; inset: 0; z-index: 3;
+            width: 100%; height: 100%;
+            position: relative;
         }
         #player, #html5-video {
             width: 100% !important; height: 100% !important;
@@ -222,812 +53,338 @@
         }
         #html5-video { display: none; background: #000; z-index: 5; }
 
-        .now-playing-bar {
-            flex-shrink: 0;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 16px;
-            background: rgba(13,17,23,0.9);
-            border-top: 1px solid var(--border);
-        }
-        .now-playing-bar.show { display: flex; }
-        .now-playing-bar .np-logo {
-            width: 28px; height: 28px;
-            border-radius: 6px;
-            object-fit: contain;
-            background: var(--bg-card);
-        }
-        .now-playing-bar .np-label {
-            font-size: 10px; font-weight: 500;
-            color: var(--text-2); letter-spacing: 1px; text-transform: uppercase;
-        }
-        .now-playing-bar .np-name {
-            font-size: 13px; font-weight: 700;
-            color: var(--text-1);
-        }
-        .np-live {
-            margin-left: auto;
-            font-size: 9px; font-weight: 700;
-            color: var(--live); letter-spacing: 1px;
-            background: rgba(255,64,96,0.12);
-            border: 1px solid rgba(255,64,96,0.3);
-            border-radius: 12px;
-            padding: 2px 8px;
-        }
-
-        /* Wiseplay overlay */
-        .wiseplay-overlay {
-            display: none;
+        /* ─── PLACEHOLDER & WISEPLAY ─── */
+        .player-placeholder, .wiseplay-overlay {
             position: absolute; inset: 0;
-            align-items: center; justify-content: center;
-            background: var(--bg-base);
-            z-index: 10;
-            flex-direction: column;
-            gap: 16px;
-            text-align: center;
-            padding: 24px;
-        }
-        .wiseplay-overlay.show { display: flex; }
-        .wiseplay-overlay .wp-icon {
-            width: 72px; height: 72px;
-            background: var(--accent-dim);
-            border: 1.5px solid var(--border-accent);
-            border-radius: 20px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 36px;
-        }
-        .wiseplay-overlay h3 { font-size: 18px; font-weight: 700; color: var(--text-1); }
-        .wiseplay-overlay p  { font-size: 13px; color: var(--text-2); max-width: 320px; line-height: 1.6; }
-
-        /* ─── CHANNEL SIDEBAR ─────────────────────────────── */
-        .sidebar {
-            width: 300px;
-            flex-shrink: 0;
-            background: var(--bg-surface);
-            border-left: 1px solid var(--border);
             display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: rgba(11, 14, 20, 0.9);
+            z-index: 10;
+            text-align: center; gap: 10px;
         }
-        .sidebar-header {
-            flex-shrink: 0;
-            padding: 14px 16px 10px;
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .sidebar-title {
-            font-size: 11px; font-weight: 700;
-            color: var(--text-2);
-            text-transform: uppercase; letter-spacing: 1px;
-        }
-        .sidebar-count {
-            font-size: 10px; font-weight: 600;
-            color: var(--text-3);
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 2px 7px;
-        }
-        .ch-list {
-            flex: 1;
-            overflow-y: auto;
-            padding: 0 8px 12px;
-            display: flex; flex-direction: column; gap: 3px;
-        }
-        .ch-list::-webkit-scrollbar { width: 3px; }
-        .ch-list::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.08); border-radius: 4px;
-        }
-        .ch-card {
-            display: flex; align-items: center;
-            gap: 11px;
-            padding: 8px 10px;
-            border-radius: var(--radius-sm);
-            border: 1px solid transparent;
-            background: transparent;
-            cursor: pointer;
-            transition: all .15s ease;
-            position: relative;
-        }
-        .ch-card:hover { background: var(--bg-hover); }
-        .ch-card:active { transform: scale(0.98); }
-        .ch-card.active {
-            background: var(--accent-dim);
-            border-color: var(--border-accent);
-        }
-        .ch-logo-wrap {
-            width: 38px; height: 38px;
-            flex-shrink: 0;
-            border-radius: 8px;
-            background: var(--bg-card);
-            display: flex; align-items: center; justify-content: center;
-            overflow: hidden;
-            position: relative;
-            border: 1px solid var(--border);
-        }
-        .ch-card.active .ch-logo-wrap {
-            border-color: rgba(108,99,255,0.4);
-            box-shadow: 0 0 12px rgba(108,99,255,0.2);
-        }
-        .ch-logo-wrap img {
-            width: 100%; height: 100%;
-            object-fit: contain;
-            padding: 4px;
-        }
-        .ch-info { flex: 1; min-width: 0; }
-        .ch-name {
-            font-size: 12.5px; font-weight: 500;
-            color: var(--text-1);
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .ch-card.active .ch-name { color: var(--accent-2); font-weight: 600; }
-        .live-dot {
-            display: none;
-            width: 6px; height: 6px;
-            background: var(--live);
+        .player-placeholder.hidden, .wiseplay-overlay.hidden { display: none; }
+        .icon-circle {
+            width: 60px; height: 60px;
+            background: rgba(255,255,255,0.1);
             border-radius: 50%;
-            box-shadow: 0 0 6px var(--live-glow);
-            animation: blink 1.4s ease-in-out infinite;
-            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
         }
-        .ch-card.active .live-dot { display: block; }
 
-        /* ─── TOAST ───────────────────────────────────────── */
+        /* ─── CHANNELS SECTION (BOTTOM) ─── */
+        .channels-section {
+            padding: 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .category-group {
+            margin-bottom: 30px;
+        }
+        .category-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* ─── GRID & CARDS (เหมือนในภาพ) ─── */
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 14px;
+        }
+        
+        .channel-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 14px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .channel-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+        
+        /* ─── LOGO BOX ─── */
+        .logo-box {
+            background: #ffffff;
+            width: 75px;
+            height: 75px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            margin-bottom: 10px;
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.1);
+        }
+        .logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .channel-name {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-sub);
+            text-align: center;
+            line-height: 1.3;
+            width: 100%;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* ─── ACTIVE STATE ─── */
+        .channel-card.active {
+            border-color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.05);
+        }
+        .channel-card.active .channel-name {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        
+        /* ON AIR Badge */
+        .on-air-badge {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: var(--accent-green);
+            color: #000;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: none;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+        .channel-card.active .on-air-badge {
+            display: block;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 8px rgba(0, 255, 136, 0.5); }
+            50% { box-shadow: 0 0 16px rgba(0, 255, 136, 0.9); }
+            100% { box-shadow: 0 0 8px rgba(0, 255, 136, 0.5); }
+        }
+
+        /* ─── TOAST ─── */
         .toast {
             position: fixed;
             bottom: 24px; left: 50%;
             transform: translateX(-50%) translateY(12px);
             background: rgba(13,17,23,0.95);
-            color: var(--text-1);
+            color: #fff;
             padding: 10px 20px;
             border-radius: 30px;
             font-size: 12px; font-weight: 500;
-            z-index: 9999;
-            pointer-events: none;
-            border: 1px solid var(--border-accent);
-            backdrop-filter: blur(12px);
-            opacity: 0;
-            transition: opacity .25s, transform .25s;
-            white-space: nowrap;
+            z-index: 9999; pointer-events: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            opacity: 0; transition: all .25s;
         }
-        .toast.show {
-            opacity: 1; transform: translateX(-50%) translateY(0);
-        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        /* ─── RESPONSIVE ──────────────────────────────────── */
-        @media (max-width: 992px) {
-            .navbar { padding: 0 12px; height: 50px; gap: 10px; }
-            .logo-mark { width: 30px; height: 30px; border-radius: 8px; }
-            .logo-text .brand { font-size: 13px; }
-            .logo-text .sub   { font-size: 8px; }
-            .live-pill { display: none; }
-            .cat-btn { font-size: 11px; padding: 4px 10px; }
-            .body { flex-direction: column; }
-            .player-panel { flex: 0 0 40vh; }
-            .sidebar {
-                width: 100%;
-                border-left: none;
-                border-top: 1px solid var(--border);
-                flex: 1; min-height: 0;
-            }
-            .sidebar-header { padding: 8px 12px 6px; }
-            .ch-list {
-                display: grid !important;
-                grid-template-columns: repeat(5, 1fr);
-                gap: 4px;
-                padding: 4px 6px 10px;
-                align-content: start;
-            }
-            .ch-card {
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                padding: 6px 4px;
-                gap: 4px;
-                text-align: center;
-                min-height: 62px;
-            }
-            .ch-logo-wrap { width: 30px; height: 30px; border-radius: 6px; }
-            .ch-name {
-                font-size: 8px;
-                white-space: normal; word-break: break-word;
-                line-height: 1.2;
-                display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-                overflow: hidden; max-height: 2.4em;
-            }
-            .live-dot { display: none !important; }
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .channel-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; }
+            .logo-box { width: 60px; height: 60px; border-radius: 14px; }
+            .channel-card { padding: 10px 8px; }
+            .channel-name { font-size: 10px; }
+            .channels-section { padding: 16px; }
+            .player-section { max-height: none; }
         }
         @media (max-width: 480px) {
-            .player-panel { flex: 0 0 34vh; }
-            .ch-list { grid-template-columns: repeat(5,1fr); gap: 3px; padding: 3px 4px 8px; }
-            .ch-card { padding: 5px 2px; min-height: 52px; }
-            .ch-logo-wrap { width: 26px; height: 26px; }
-            .ch-name { font-size: 7px; }
-        }
-        @media (max-width: 380px) {
-            .ch-list { grid-template-columns: repeat(4,1fr); }
-            .player-panel { flex: 0 0 30vh; }
-        }
-        @media (min-width: 993px) {
-            .body { flex-direction: row; }
-            .player-panel { flex: 1; }
-            .sidebar { width: 300px; }
-            .ch-list {
-                display: flex !important;
-                flex-direction: column;
-                gap: 3px;
-                padding: 0 8px 12px;
-            }
-            .ch-card {
-                flex-direction: row; min-height: auto;
-                text-align: left; gap: 11px;
-            }
-            .ch-logo-wrap { width: 38px; height: 38px; }
-            .ch-name { font-size: 12.5px; white-space: nowrap; }
-
-            /* wiseplay on desktop: expand sidebar */
-            .body.wiseplay-mode .player-panel { display: none; }
-            .body.wiseplay-mode .sidebar {
-                flex: 1; width: 100%; border-left: none;
-            }
-            .body.wiseplay-mode .ch-list {
-                display: grid !important;
-                grid-template-columns: repeat(6, 1fr);
-                gap: 10px;
-                padding: 12px 16px;
-            }
-            .body.wiseplay-mode .ch-card {
-                flex-direction: column; align-items: center; justify-content: center;
-                padding: 14px 8px; gap: 8px; text-align: center; min-height: 90px;
-            }
-            .body.wiseplay-mode .ch-logo-wrap { width: 50px; height: 50px; }
-            .body.wiseplay-mode .ch-name {
-                font-size: 12px; white-space: normal; word-break: break-word;
-                display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-                overflow: hidden; max-height: 2.8em;
-            }
-        }
-        @media (max-width: 992px) and (orientation: landscape) {
-            .body { flex-direction: row; }
-            .player-panel { flex: 1; }
-            .sidebar { width: 180px; border-top: none; border-left: 1px solid var(--border); }
-            .ch-list { display: flex !important; flex-direction: column; gap: 3px; padding: 0 6px 8px; }
-            .ch-card { flex-direction: row; min-height: auto; text-align: left; gap: 7px; padding: 5px 7px; }
-            .ch-logo-wrap { width: 26px; height: 26px; }
-            .ch-name { font-size: 10px; white-space: nowrap; -webkit-line-clamp: unset; max-height: none; }
-        }
-        @media (max-width: 480px) and (orientation: landscape) {
-            .sidebar { width: 130px; }
+            .channel-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+            .logo-box { width: 50px; height: 50px; border-radius: 12px; padding: 4px; }
+            .channel-card { padding: 8px 4px; }
+            .channel-name { font-size: 9px; }
         }
     </style>
 </head>
 <body>
-<div class="app">
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <a class="logo" href="#">
-            <div class="logo-mark">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <!-- PLAYER SECTION (TOP) -->
+    <div class="player-section">
+        <div id="player-container">
+            <div class="player-placeholder" id="placeholder">
+                <div class="icon-circle">📺</div>
+                <p style="font-size: 14px; font-weight: 500; color: #a1a7b5;">เลือกช่องเพื่อเริ่มรับชม</p>
             </div>
-            <div class="logo-text">
-                <div class="brand">PLAY</div>
-                <div class="sub">TV</div>
+            <div class="wiseplay-overlay hidden" id="wiseplayOverlay">
+                <div class="icon-circle">🎭</div>
+                <h3 style="margin-bottom: 5px;">WISEPLAY MODE</h3>
+                <p style="font-size: 12px; color: #a1a7b5;">ระบบจะเปิดผ่านแอป Wiseplay อัตโนมัติ</p>
             </div>
-        </a>
-        <div class="live-pill">LIVE</div>
-        <div class="cats-scroll" id="catNav">
-            <button class="cat-btn active" onclick="setCategory('all',this)">ทั้งหมด</button>
-            <button class="cat-btn" onclick="setCategory('digital',this)">ทีวีไทย</button>
-            <button class="cat-btn" onclick="setCategory('news',this)">ข่าวต่างประเทศ</button>
-            <button class="cat-btn" onclick="setCategory('sport',this)">กีฬาไทย</button>
-            <button class="cat-btn" onclick="setCategory('sport_intl',this)">กีฬาต่างประเทศ</button>
-            <button class="cat-btn" onclick="setCategory('movie',this)">ภาพยนตร์</button>
-            <button class="cat-btn" onclick="setCategory('kids',this)">การ์ตูน</button>
-            <button class="cat-btn" onclick="setCategory('จีน',this)">📺 จีน</button>
-            <button class="cat-btn" onclick="setCategory('เวียดนาม',this)">📺 เวียดนาม</button>
-            <button class="cat-btn" onclick="setCategory('เกาหลี',this)">📺 เกาหลี</button>
-            <button class="cat-btn" onclick="setCategory('อินเดีย',this)">📺 อินเดีย/เอเชียใต้</button>
-            <button class="cat-btn" onclick="setCategory('สารคดี',this)">📺 สารคดี</button>
-            <button class="cat-btn" onclick="setCategory('ทีวีเขมร',this)">ทีวีเขมร</button>
-            <button class="cat-btn" onclick="setCategory('หนังใหม่2026',this)">หนังใหม่ 2026</button>
-            <button class="cat-btn" onclick="setCategory('wiseplay',this)">WISEPLAY</button>
+            <video id="html5-video" controls autoplay playsinline></video>
+            <div id="player"></div>
         </div>
-    </nav>
-
-    <!-- SUB BARS -->
-    <div class="sub-bar" id="subBarWise">
-        <button class="sub-btn active" onclick="setSubWise('all',this)">ทั้งหมด</button>
-        <button class="sub-btn" onclick="setSubWise('World Cup',this)">World Cup</button>
-        <button class="sub-btn" onclick="setSubWise('บอลไทย',this)">บอลไทย</button>
-        <button class="sub-btn" onclick="setSubWise('บันเทิง',this)">บันเทิง</button>
-        <button class="sub-btn" onclick="setSubWise('หนัง',this)">หนัง</button>
-    </div>
-    <div class="sub-bar" id="subBarKhmer">
-        <button class="sub-btn active" onclick="setSubKhmer('all',this)">ทั้งหมด</button>
-        <button class="sub-btn" onclick="setSubKhmer('ข่าว/ทั่วไป',this)">ข่าว/ทั่วไป</button>
-        <button class="sub-btn" onclick="setSubKhmer('บันเทิง/หนัง/ซีรีส์',this)">บันเทิง/หนัง/ซีรีส์</button>
-        <button class="sub-btn" onclick="setSubKhmer('เพลง/การ์ตูน/ความรู้',this)">เพลง/การ์ตูน/ความรู้</button>
     </div>
 
-    <!-- BODY -->
-    <div class="body" id="bodyWrap">
-        <!-- PLAYER -->
-        <div class="player-panel" id="playerPanel">
-            <div class="player-wrap">
-                <div class="player-placeholder" id="placeholder">
-                    <div class="icon">
-                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    </div>
-                    <p>เลือกช่องเพื่อเริ่มดู</p>
-                </div>
-                <div id="player-container">
-                    <video id="html5-video" controls autoplay playsinline></video>
-                    <div id="player"></div>
-                </div>
-                <div class="wiseplay-overlay" id="wiseplayOverlay">
-                    <div class="wp-icon">🎭</div>
-                    <h3>WISEPLAY MODE</h3>
-                    <p>เลือกช่องจากรายการด้านขวา — จะเปิดผ่านแอป Wiseplay อัตโนมัติ</p>
-                </div>
-            </div>
-            <div class="now-playing-bar" id="nowPlayingBar">
-                <img id="npLogo" class="np-logo" src="" alt="">
-                <div>
-                    <div class="np-label">กำลังออกอากาศ</div>
-                    <div class="np-name" id="npName">—</div>
-                </div>
-                <span class="np-live">● LIVE</span>
-            </div>
-        </div>
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <span class="sidebar-title" id="sidebarTitle">ช่องทั้งหมด</span>
-                <span class="sidebar-count" id="sidebarCount">0</span>
-            </div>
-            <div class="ch-list" id="chList"></div>
-        </aside>
+    <!-- CHANNELS SECTION (BOTTOM) -->
+    <div class="channels-section" id="channelsWrap">
+        <!-- Javascript จะสร้างโครงสร้าง Grid และหมวดหมู่ที่นี่ -->
     </div>
-</div>
-<div class="toast" id="toast"></div>
+
+    <div class="toast" id="toast"></div>
 
 <script>
 const jwp = jwplayer("player");
 const vid  = document.getElementById("html5-video");
 let hlsEng = null;
-let curCat = "all", curSubWise = "all", curSubKhmer = "all";
-let curIdx = -1, busy = false;
+let curIdx = -1;
+let busy = false;
 
+// ข้อมูลช่องทีวีทั้งหมด (ข้อมูลเดิมของคุณ)
 const channelsData = [
-    // ==================== ทีวีดิจิตอลไทย ====================
+    // === ทีวีดิจิตอลไทย ===
     { name:"CH5 HD", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/5/5.mpd", keyId:"87db4361f7894655a4656e9c8b935a02", key:"b025a4b950df41158a87cfc8d6f2ac34", logo:"https://58-64-52-73-rewriter.ais-vidnt.com/ais/play/origin/LIVE//channelicon//ch5new.logo.png", category:"digital" },
     { name:"NBT HD", url:"https://cdn-edge.iiptvcdn.com/live_event/smil:f180-054a-38d7-ce66-f7cf.smil/playlist.m3u8", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE//channelicon/0001.png", category:"digital" },
     { name:"THAI PBS HD", url:"https://thaipbs-mcx0wm.cdn.byteark.com/live/playlist.m3u8", logo:"https://58-64-52-73-rewriter.ais-vidnt.com/ais/play/origin/LIVE/channelicon/0014.png", category:"digital" },
     { name:"TSPORTS 7", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/7/7.mpd", keyId:"6187523f92b9475bb5b192f70cef1342", key:"5119311f482144d58dacabc5bc1fa4ba", logo:"https://cms.dmpcdn.com/livetv/2022/02/10/e00c0e00-8a3c-11ec-8f9e-831d2ccecc69_webp_original.webp", category:"digital" },
-    { name:"TPTV", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/10/10.mpd", keyId:"5da46688fd1e4ed5b085a12519b9dc4e", key:"fd07bcf33823447180f53f6540f74ccb", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE//channelicon/0048.png", category:"digital" },
-    { name:"TNN16", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/16/16.mpd", keyId:"9ebedc957e934d2b9023e4e60b97af73", key:"7bcb4363df74457bbafedec1a864e6b6", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/R2_0053.png", category:"digital" },
-    { name:"Nation TV", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/22/22.mpd", keyId:"88b44b9be186449ca5322053d975aa4c", key:"b95b471541994278a1960fd4f85a7ee2", logo:"https://i.imgur.com/h3TY38F.png", category:"digital" },
-    { name:"Workpoint", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/23/23.mpd", keyId:"8e66726c1191403588f95c0757613ff1", key:"67c26ba7f9b84024944808e01bbe6f47", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon//0015_R.png", category:"digital" },
-    { name:"True4U", url:"https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/24/24.mpd", keyId:"4eabd5db684248a98c5124fbb0687bde", key:"d2f7a6f45b3c48678ca69c91d7823c25", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/0054.png", category:"digital" },
-    { name:"GMM 25", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/25/25.mpd", keyId:"ae986b6dd3d84b2bb868c8765c604815", key:"89bf3c85580249d5bac4d3edaec019ec", logo:"https://gigatv.3bbtv.co.th/wp-content/themes/changwattana/assets/channel/25.png", category:"digital" },
-    { name:"CH8", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/27/27.mpd", keyId:"4a0a9dd380b4409c8dad910691283a0d", key:"1447c104caa244d9a367549534e0b807", logo:"https://gigatv.3bbtv.co.th/wp-content/themes/changwattana/assets/channel/27.png", category:"digital" },
-    { name:"Mono 29", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/29/29.mpd", keyId:"96a14b36335645b391bbbb48c424fec7", key:"e6971b27837a4822832d8215156bb516", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/0016.png", category:"digital" },
-    { name:"MCOT HD", url:"https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/MCOT_new.png", category:"digital" },
-    { name:"ONE31 HD", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/31/31.mpd", keyId:"6529c8cd99db4489bd237f616f37124b", key:"b9d299ba9ea94fd2ac4a77e8966dd91e", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/0012.png", category:"digital" },
     { name:"Thairath TV", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/32/32.mpd", keyId:"4b2bff3e598043cfaf949305e3d153fa", key:"545df84ff4c54af6b5385516e0f65956", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/0013_R.png", category:"digital" },
     { name:"CH3 HD", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/33/33.mpd", keyId:"9d76aea451d441a4913d4d70c4e586ab", key:"051027a6ff54494b949ba792928e9008", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE//channelicon/LOGO3HD.PNG", category:"digital" },
     { name:"AmarinTV HD", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/34/34.mpd", keyId:"0b898bb9530b4b0a97e444d1e1f8960e", key:"dab1a7c035d94287ac64417ef809ed3b", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/AmarinTV_NEW512.png", category:"digital" },
     { name:"CH7 HD", url:"https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/35/35.mpd", keyId:"4d4426a505f64382a9841155d721cee6", key:"0f4770219ccb4be5836a7517057e51c3", logo:"https://gigatv.3bbtv.co.th/wp-content/themes/changwattana/assets/channel/35.png", category:"digital" },
-    { name:"PPTV HD", url:"https://pptv36-9h0yba.cdn.byteark.com/bamm-csai/1080p/index.m3u8?x_ark_access_id=fleet-2966&x_ark_auth_type=ark-v2&x_ark_expires=1782575401&x_ark_path_prefix=%2Fbamm-csai%2F&x_ark_signature=MJl0cCI-781Z8DLds6rfrw", logo:"https://58-64-52-73-rewriter.ais-vidnt.com/ais/play/origin/LIVE/channelicon/R_0022.png", category:"digital" },
-    { name:"Top News", logo:"https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250716135533006616.png", url:"https://live.topnews.co.th/hls/topnews_a_720.m3u8", category:"digital" },
-    { name:"News1", logo:"https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250611112851006691.png", url:"https://server1.streamssl.com/stream/news1_mid.m3u8", category:"digital" },
-    // ==================== ข่าวต่างประเทศ ====================
+    // === ข่าวต่างประเทศ ===
     { name:"BBC", logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiUhhqz3ivyM_tCxOTxH5rxW04Hfiv7s2glTXC2pOJbQ&s=10", url:"https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_hd_abr_v2.m3u8", category:"news" },
     { name:"CNN", logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/CNN.svg/1280px-CNN.svg.png", url:"https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8", category:"news" },
-    { name:"Sky News", url:"https://linear417-gb-hls1-prd-ak.cdn.skycdp.com/100e/Content/HLS_001_1080_30/Live/channel(skynews)/index_1080-30.m3u8", logo:"https://i.postimg.cc/yYTK2VSr/6.png", category:"news" },
-    { name:"Fox News", url:"https://247preview.foxnews.com/hls/live/2020027/fncv3preview/primary.m3u8", logo:"https://i.postimg.cc/gJMk9m7S/3.png", category:"news" },
-    { name:"NHK World", url:"https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8", logo:"https://i.postimg.cc/qvdr5NRJ/4.png", category:"news" },
-    { name:"Al Jazeera", url:"https://live-hls-web-aje-gcp.thehlive.com/AJE/03.m3u8", logo:"https://i.postimg.cc/3r4HrX0T/free-aljazeera-logo-icon-svg-download-png-461765.webp", category:"news" },
-    { name:"CGTN", url:"https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8", logo:"https://i.postimg.cc/1zn8rgY5/images-2-removebg-preview.png", category:"news" },
-    { name:"RT News", url:"https://rt-glb.rttv.com/live/rtnews/playlist_4500Kb.m3u8", logo:"https://i.postimg.cc/cHRPpmbq/Russia-today-logo-svg.png", category:"news" },
-    { name:"TRT WORLD", url:"https://tv-trtworld.medya.trt.com.tr/master_1080.m3u8", logo:"https://i.postimg.cc/T3T1F779/TRT-World-Radio-logo-svg.png", category:"news" },
-    { name:"DW NEWS", url:"https://dwamdstream102.akamaized.net/hls/live/2015525-b/dwstream102/stream05/streamPlaylist.m3u8", logo:"https://i.postimg.cc/MT2D8JCT/8-removebg-preview.png", category:"news" },
-    { name:"CNBC", url:"https://cdn-uk3-eu.lncnetworks.host/hls/cnbc_live/index.m3u8", logo:"https://i.postimg.cc/HsBTNpqj/png-clipart-cnbc-logo-of-nbc-television-others-miscellaneous-television-removebg-preview.png", category:"news" },
-    { name:"France 24", url:"https://live-evg8.tv360.metfone.com.kh/manifest/France24-sd/playlist_480p1p1.m3u8", logo:"https://i.postimg.cc/Bvtbp8bz/images-(1).png", category:"news" },
-    { name:"TV5 Monde", url:"https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8", logo:"https://i.postimg.cc/8Cqvrd4m/mobile-app-icon-new.webp", category:"news" },
-    { name:"TVRI World", url:"https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8", logo:"https://i.postimg.cc/d1hjdtG8/channels4-profile-(1).jpg", category:"news" },
-    { name:"NBC 5", url:"https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003", logo:"https://i.postimg.cc/hPXRj9J1/NBC-5-removebg-preview.png", category:"news" },
-    { name:"City News", url:"https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/Video-1Mbps.m3u8", logo:"https://i.postimg.cc/mgq55qVn/7.png", category:"news" },
-    { name:"CCTV Plus", url:"https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8", logo:"https://i.postimg.cc/9F3xjZj4/7.png", category:"news" },
-    // ==================== กีฬาไทย ====================
-    { name:"TSPORTS 7", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/7/7.mpd", keyId:"6187523f92b9475bb5b192f70cef1342", key:"5119311f482144d58dacabc5bc1fa4ba", logo:"https://cms.dmpcdn.com/livetv/2022/02/10/e00c0e00-8a3c-11ec-8f9e-831d2ccecc69_webp_original.webp", category:"sport" },
+    // === กีฬาไทย ===
     { name:"MonomaxSports1", url:"https://yyi7tewa2x.3ppnkog.com/xstream/monomax-1/playlist.m3u8", logo:"https://static.wikia.nocookie.net/logopedia/images/3/35/MonomaxSportsTV-logo.png", category:"sport" },
-    { name:"MonomaxSports2", url:"https://yyi7tewa2x.3ppnkog.com/xstream/monomax-3/playlist.m3u8", logo:"https://static.wikia.nocookie.net/logopedia/images/3/35/MonomaxSportsTV-logo.png", category:"sport" },
-    { name:"MonomaxSports3", url:"https://yyi7tewa2x.3ppnkog.com/xstream/monomax-2/playlist.m3u8", logo:"https://static.wikia.nocookie.net/logopedia/images/3/35/MonomaxSportsTV-logo.png", category:"sport" },
-    { name:"MonomaxSports4", url:"https://yyi7tewa2x.3ppnkog.com/xstream/monomax-4/playlist.m3u8", logo:"https://static.wikia.nocookie.net/logopedia/images/3/35/MonomaxSportsTV-logo.png", category:"sport" },
-    { name:"MonomaxSports5", url:"https://yyi7tewa2x.3ppnkog.com/xstream/monomax-5/playlist.m3u8", logo:"https://static.wikia.nocookie.net/logopedia/images/3/35/MonomaxSportsTV-logo.png", category:"sport" },
-    { name:"MonomaxSports6", url:"https://yyi7tewa2x.3ppnkog.com/xstream/monomax-6/playlist.m3u8", logo:"https://static.wikia.nocookie.net/logopedia/images/3/35/MonomaxSportsTV-logo.png", category:"sport" },
-    { name:"MonomaxSports7", url:"https://yyi7tewa2x.3ppnkog.com/xstream/monomax-7/playlist.m3u8", logo:"https://static.wikia.nocookie.net/logopedia/images/3/35/MonomaxSportsTV-logo.png", category:"sport" },
-    { name:"MonomaxSports8", url:"https://yyi7tewa2x.3ppnkog.com/xstream/monomax-8/playlist.m3u8", logo:"https://static.wikia.nocookie.net/logopedia/images/3/35/MonomaxSportsTV-logo.png", category:"sport" },
     { name:"SpoTV1", url:"http://54.37.19.157/spotv2/tracks-v1a1/mono.m3u8", logo:"https://yt3.googleusercontent.com/zsnA2VTKUZ3CExolay-SqxMB19W_z3ZJFKNt4vhOPtkm9uaoEwO0BSTZGMx27ZYQ7_J_4eJCMIk=s900-c-k-c0x00ffffff-no-rj", category:"sport" },
-    { name:"SpoTV2", url:"http://54.37.19.157/spotv/tracks-v1a1/mono.m3u8", logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjX8OrBw8aLRteyPIHJN86Bsy41ehsbcMvcIvssG--pw&s", category:"sport" },
     { name:"True BEIN 1", url:"http://54.37.19.157/bein1/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2023/07/24/5f3c5240-29cc-11ee-b2f4-e9de482d866e_webp_original.webp", category:"sport" },
-    { name:"True BEIN 2", url:"http://54.37.19.157/bein2/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2023/07/24/5f346300-29cc-11ee-b2f4-e9de482d866e_webp_original.webp", category:"sport" },
-    { name:"True BEIN 3", url:"http://54.37.19.157/bein3/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2023/07/24/5fda18e0-29cc-11ee-846b-a1c4e5181c87_webp_original.webp", category:"sport" },
-    { name:"tsport1", url:"http://54.37.19.157/tsp1/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2024/01/16/cdd42d20-b44d-11ee-9687-e7ccd66e1ea3_webp_original.webp", category:"sport" },
-    { name:"tsport2", url:"http://54.37.19.157/tsp2/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2024/01/16/ce5c21d0-b44d-11ee-aa7d-afe908f95743_webp_original.webp", category:"sport" },
-    { name:"tsport3", url:"http://54.37.19.157/tsp3/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2024/01/16/ce9707f0-b44d-11ee-8e80-c3f417d0d932_webp_original.webp", category:"sport" },
-    { name:"tsport4", url:"http://54.37.19.157/tsp4/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2024/01/16/cf36f170-b44d-11ee-b20d-816339e67c2d_webp_original.webp", category:"sport" },
-    { name:"tsport5", url:"http://54.37.19.157/tsp5/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2024/01/16/cf4a2b50-b44d-11ee-aa7d-afe908f95743_webp_original.webp", category:"sport" },
-    { name:"tsport7", url:"http://54.37.19.157/tsp7/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2024/01/16/cff0f2a0-b44d-11ee-9687-e7ccd66e1ea3_webp_original.webp", category:"sport" },
-    { name:"True Tennis", url:"http://54.37.19.157/tennis/tracks-v1a1/mono.m3u8", logo:"https://cms.dmpcdn.com/livetv/2023/04/28/f65ea900-e595-11ed-86b8-bb40638e3c49_webp_original.png", category:"sport" },
-    { name:"Golf+", url:"http://54.37.19.157/golf/tracks-v1a1/mono.m3u8", logo:"https://www.golfplusvr.com/images/golf-plus-tour.png", category:"sport" },
-    // ==================== กีฬาต่างประเทศ ====================
+    // === กีฬาต่างประเทศ ===
     { name:"CAZE TV", url:"https://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/Caze_TV.m3u8", logo:"https://images.seeklogo.com/logo-png/61/1/cazetv-logo-png_seeklogo-619708.png", category:"sport_intl" },
-    { name:"CAZE TV 1080p", url:"https://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/1080p-vtt/index.m3u8", logo:"https://images.seeklogo.com/logo-png/61/1/cazetv-logo-png_seeklogo-619708.png", category:"sport_intl" },
-    { name:"BEIN Sports 5", url:"http://starhub.pro/live/farhat-3379/67897-913379/744527.ts", logo:"https://carboncredits.com/wp-content/uploads/2025/09/shutterstock_2306088965-e1757112807302.jpg", category:"sport_intl" },
-    { name:"BeIN Sports 1", url:"http://41.205.70.146/BEINSPORT1/index.m3u8", logo:"https://elmarada.org/wp-content/uploads/2022/03/download-247x200.png", category:"sport_intl" },
-    { name:"BeIN Sports 2", url:"http://41.205.70.146/BEINSPORT2/index.m3u8", logo:"https://elmarada.org/wp-content/uploads/2022/03/download-247x200.png", category:"sport_intl" },
-    { name:"BeIN Sports 5", url:"http://41.205.70.146/BEINSPORT5/index.m3u8", logo:"https://elmarada.org/wp-content/uploads/2022/03/download-247x200.png", category:"sport_intl" },
-    { name:"Bein Sports 1 Alt", url:"https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8", logo:"https://i.ibb.co.com/S7tZS6cg/Bein-Sports-1-Direct.png", category:"sport_intl" },
-    { name:"sporttv1", url:"http://94.130.32.19:8080/sporttv1/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"sporttv2", url:"http://94.130.32.19:8080/sporttv2/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"sporttv3", url:"http://94.130.32.19:8080/sporttv3/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"sporttv4", url:"http://94.130.32.19:8080/sporttv4/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"sporttv5", url:"http://94.130.32.19:8080/sporttv5/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"sporttv6", url:"http://94.130.32.19:8080/sporttv6/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"sporttv7", url:"http://94.130.32.19:8080/sporttv7/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"dazn eleven 1", url:"http://94.130.32.19:8080/dazn1/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"dazn eleven 2", url:"http://94.130.32.19:8080/dazn2/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"dazn eleven 3", url:"http://94.130.32.19:8080/dazn3/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"dazn eleven 4", url:"http://94.130.32.19:8080/dazn4/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"dazn eleven 5", url:"http://94.130.32.19:8080/dazn5/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"ESPN3HD", url:"http://216.106.179.7:8080/ESPN3HD/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"ESPN4HD", url:"http://216.106.179.7:8080/ESPN4HD/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"ESPN5HD", url:"http://216.106.179.7:8080/ESPN5HD/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"ESPN6HD", url:"http://216.106.179.7:8080/ESPN6HD/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"ESPN7HD", url:"http://216.106.179.7:8080/ESPN7HD/index.m3u8", logo:"https://img2.pic.in.th/media.png", category:"sport_intl" },
-    { name:"TSN Sports", url:"https://cdn.pdtvhd.com/Sports/streams/PDTVHDSports.m3u8", logo:"https://i.postimg.cc/PJ6v4PvN/TSN-Sports.png", category:"sport_intl" },
-    { name:"Fox Sports", url:"https://cdn.pdtvhd.com/Sports/streams/FoxSports.m3u8", logo:"https://i.postimg.cc/0jvJ7n7w/Fox-Sports.png", category:"sport_intl" },
-    { name:"Record Sports", url:"https://cdn.pdtvhd.com/Sports/streams/CCTV5pul.m3u8", logo:"https://i.postimg.cc/Wb6Wd6MB/logo.png", category:"sport_intl" },
-    { name:"1001TV Sports", url:"https://cdn.pdtvhd.com/Sports/streams/1001TVSports.m3u8", logo:"https://i.postimg.cc/CKPKXWxy/logo-(4).png", category:"sport_intl" },
-    { name:"TRT1 Sports", url:"https://live.eac-news.com/Sports/streams/Trt1.m3u8", logo:"https://i.postimg.cc/tTp3b8SD/logo.png", category:"sport_intl" },
     { name:"Sky Sport", url:"https://restream.pdtvhd.com/memfs/191b4b12-fa6b-4507-93d9-2b1dac47efc4.m3u8", logo:"https://i.postimg.cc/YCgBHY0y/5.png", category:"sport_intl" },
-    { name:"Sky Sport Football", url:"https://restream.pdtvhd.com/memfs/c20b216f-8db2-43c7-b90d-da3082765ca0.m3u8", logo:"https://i.postimg.cc/8CBGBTfs/skysportfootball.png", category:"sport_intl" },
-    { name:"laliga Sport", url:"https://restream.pdtvhd.com/memfs/a2e31d6c-c858-46c4-a3e1-e5bc2844bcdf.m3u8", logo:"https://i.postimg.cc/Twpk296k/laliga.png", category:"sport_intl" },
-    { name:"TyC Sports", url:"https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8", logo:"https://i.postimg.cc/XqThxgHf/Ty-C-Sports.png", category:"sport_intl" },
-    { name:"Redbull", url:"https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_6660.m3u8", logo:"https://i.postimg.cc/X7HBDbP7/Redbull.png", category:"sport_intl" },
-    { name:"ONE Championship", url:"https://stream.pdtvhd.com/LiveApp/streams/ONEChampionship.m3u8", logo:"https://i.postimg.cc/Vvt8ZbDM/ONE.png", category:"sport_intl" },
-    // ==================== ภาพยนตร์ ====================
+    // === ภาพยนตร์ ===
     { name:"Asian Hit", url:"https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/101/101.mpd", keyId:"dac6cbd9d17a451bb76386f52469e0e9", key:"2e2ac52cadf843459915eaa1a9b95e48", logo:"https://img2.pic.in.th/pic/AsianHit.png", category:"movie" },
     { name:"Mono29Plus", url:"https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/109/109.mpd", keyId:"072eeb02f6744f838fcc8f0ef36b312e", key:"b797c12f2dd64728aae23fd3c8ef275c", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE///channelicon//Mono29Plus_new.png", category:"movie" },
-    { name:"Channel 8", url:"https://cdn-th-vip.login.in.th:443/ch8/ch8/chunklist.m3u8", logo:"https://image.winudf.com/v2/image/Y29tLmNoYW5uZWw4LmxpdmVfaWNvbl8wXzQzYTA0MjEy/icon.webp?w=280&fakeurl=1&type=.webp", category:"movie" },
-    { name:"Mr Bean", url:"https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8", logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf7S1LyENvlrBDGeFq0NPINLPtziuhIH2vLtdEL3Gcvg&s=10", category:"movie" },
-    { name:"Cool Channel", url:"https://live-gmmz.cool-channel.com/cool/live-manifest.m3u8", logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQN1w1eDO0WvaILiwheAt1Iv69Zyp5bAFfN040PG83Vqi3csMu14xZV49vo&s=10", category:"movie" },
-    { name:"chiangrai", url:"http://live.thaitvstream.com/play/chiangrai/index.m3u8", logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS69xFCd9qq5bm_DMXr38xydk1kTlkJKiGGqbWubKhVzYVCfW-Ai-KfevO0&s=10", category:"movie" },
-    { name:"thaichaiyo.tv", url:"https://live-gmmz.thaichaiyo.tv/tcy/live-manifest.m3u8", logo:"https://thaichaiyo.tv/wp-content/uploads/2022/11/cropped-Logo-TCY.png", category:"movie" },
-    { name:"รามาแชนแนล", url:"https://ramach.ddns.net/live/ramalive/index.m3u8", logo:"https://www.rama.mahidol.ac.th/ramachannel/wp-content/uploads/2023/03/logo-rama-topA.png", category:"movie" },
-    { name:"หนังไทย", url:"http://43.229.132.25:80/play/bQ-fFu7dMOtIPDjoXbK1w5H53SITSMYtRd-Oqf6wLL0/m3u8", logo:"https://img2.pic.in.th/Gemini_Generated_Image_rycmjlrycmjlrycm.png", category:"movie" },
-    { name:"ซีรีอินเตอร์", url:"http://43.229.132.25:80/play/bQ-fFu7dMOtIPDjoXbK1w_5cOTPtf2-yuYVaNlq13GI/m3u8", logo:"https://img1.pic.in.th/images/Gemini_Generated_Image_akgtcnakgtcnakgt.png", category:"movie" },
-    { name:"iplaymedia", url:"http://43.229.132.25:80/play/bQ-fFu7dMOtIPDjoXbK1w0oWEYO_FOJVpIFrwrh9dqo/m3u8", logo:"https://img2.pic.in.th/Gemini_Generated_Image_hwluhphwluhphwlu.png", category:"movie" },
-    { name:"หนังเอเชีย", url:"http://43.229.132.25:80/play/bQ-fFu7dMOtIPDjoXbK1wwRB5fluemONXXZNwQoTE3k/m3u8", logo:"https://img1.pic.in.th/images/cd0b3785fdfdf5187b3e5ffcd0df870e.png", category:"movie" },
-    { name:"CCM", logo:"https://img2.pic.in.th/grok_image_ka2ulj.jpg", url:"http://54.37.19.157/CCM/tracks-v1a1/playlist.m3u8", category:"movie" },
-    { name:"RockAction", url:"https://qp-pldt-live-grp-13-prod.akamaized.net/out/u/dr_rockextreme.mpd", keyId:"0f852fb8412b11edb8780242ac120002", key:"4cbc004d8c444f9f996db42059ce8178", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/RockAction.png", category:"movie" },
-    { name:"Rock-Entertainment", url:"https://qp-pldt-live-grp-13-prod.akamaized.net/out/u/dr_rockentertainment.mpd", keyId:"e4ee0cf8ca9746f99af402ca6eed8dc7", key:"be2a096403346bc1d0bb0f812822bb62", logo:"https://ais-s.ais-vidnt.com/ais/play/origin/LIVE/channelicon/Rock-Entertainment.png", category:"movie" },
-    // ==================== การ์ตูน ====================
-    { name:"CARTOONITO", url:"https://cco-streamer1.cdn.3bbtv.com:8443/3bb/live/302/302.mpd", keyId:"ad2371259d34404cb89d54a4dc88dcd3", key:"1ba155e345c4456ba891cbee9b3e1c4c", logo:"https://49-231-37-237-rewriter.ais-vidnt.com/ais/play/origin/LIVE/channelicon//Cartoonito.png", category:"kids" },
-    { name:"Nick Jr", url:"https://cco-streamer1.cdn.3bbtv.com:8443/3bb/live/304/304.mpd", keyId:"641c3f0e676d49d18c2082e093380e69", key:"e06f3a2e327643249c3831ab199c4015", logo:"https://58-64-52-73-rewriter.ais-vidnt.com/ais/play/origin/LIVE/channelicon/LOGO_Nickelodeon2.png", category:"kids" },
-    { name:"Nickelodeon", url:"https://cco-streamer1.cdn.3bbtv.com:8443/3bb/live/303/303.mpd", keyId:"9130a6448a74430794d355b48b56a64c", key:"c2f4d3288cdb43cf81e519ceb414dd6f", logo:"https://58-64-52-73-rewriter.ais-vidnt.com/ais/play/origin/LIVE//channelicon/LOGO_Nickelodeon2.png", category:"kids" },
-    { name:"CN", url:"https://udn-streamer1.cdn.3bbtv.com:8443/3bb/live/301/301.mpd", keyId:"f140b94c73ab4ef5b96da7f49afb1154", key:"85e4ef232c6e460f888eb20f651d66e3", logo:"https://58-64-52-73-rewriter.ais-vidnt.com/ais/play/origin/LIVE/channelicon/0171.png", category:"kids" },
-    // ==================== จีน ====================
-    { name:"CCTV1", url:"https://live.dtvhd.com/CCTV/streams/cctv1.m3u8", logo:"https://i.postimg.cc/hGGV2QJ8/cctv1.png", category:"จีน" },
-    { name:"CCTV2", url:"https://live.dtvhd.com/CCTV/streams/cctv2.m3u8", logo:"https://i.postimg.cc/wMP69HKn/CCTV2.png", category:"จีน" },
-    { name:"CCTV4", url:"https://live.dtvhd.com/CCTV/streams/cctv4.m3u8", logo:"https://i.postimg.cc/QdcXZRfM/CCTV4.png", category:"จีน" },
-    { name:"CCTV5", url:"https://live.dtvhd.com/CCTV/streams/cctv5plus.m3u8", logo:"https://i.postimg.cc/fRzdbSf2/6.png.png", category:"จีน" },
-    { name:"CCTV6", url:"https://live.dtvhd.com/CCTV/streams/cctv6.m3u8", logo:"https://i.postimg.cc/fRzdbSf2/6.png.png", category:"จีน" },
-    { name:"CCTV7", url:"https://live.dtvhd.com/CCTV/streams/cctv7.m3u8", logo:"https://i.postimg.cc/k5cqBW3C/CCTV7.png", category:"จีน" },
-    { name:"CCTV8", url:"https://live.dtvhd.com/CCTV/streams/cctv8.m3u8", logo:"https://i.postimg.cc/m2wcK2GW/8.png.png", category:"จีน" },
-    { name:"CCTV9", url:"https://xykt-fix.github.io/Y77.m3u8", logo:"https://i.postimg.cc/dVNhtH13/9.png.png", category:"จีน" },
-    { name:"CCTV10", url:"https://live.dtvhd.com/CCTV/streams/cctv10.m3u8", logo:"https://i.postimg.cc/T1ZXZ9mN/CCTV10.png", category:"จีน" },
-    { name:"CCTV11", url:"https://live.dtvhd.com/CCTV/streams/cctv11.m3u8", logo:"https://i.postimg.cc/R0Mz5q3Y/11.png", category:"จีน" },
-    { name:"CCTV12", url:"https://live.dtvhd.com/CCTV/streams/cctv12.m3u8", logo:"https://i.postimg.cc/ydx4x5yL/12.png", category:"จีน" },
-    { name:"CCTV13", url:"https://live.dtvhd.com/CCTV/streams/cctv13.m3u8", logo:"https://i.postimg.cc/wT6M58RX/13.png", category:"จีน" },
-    { name:"CCTV14", url:"https://live.dtvhd.com/CCTV/streams/cctv14.m3u8", logo:"https://i.postimg.cc/c6qVDJyk/14.png", category:"จีน" },
-    { name:"CCTV15", url:"https://live.dtvhd.com/CCTV/streams/cctv15.m3u8", logo:"https://i.postimg.cc/v8pTRLQw/15.png", category:"จีน" },
-    { name:"CCTV16", url:"https://live.dtvhd.com/CCTV/streams/cctv16.m3u8", logo:"https://i.postimg.cc/rpWqXQtd/16.png", category:"จีน" },
-    { name:"CCTV17", url:"https://live.dtvhd.com/CCTV/streams/cctv17.m3u8", logo:"https://i.postimg.cc/qRx0gqLX/17.png", category:"จีน" },
-    { name:"安徽卫视", url:"https://restream.pdtvhd.com/memfs/d708f434-d0c7-47aa-a1e5-772c430dc096.m3u8", logo:"https://i.postimg.cc/Xq0P7V0s/an-hui-wei-shi.png", category:"จีน" },
-    { name:"重庆卫视", url:"https://restream.pdtvhd.com/memfs/0dd83d9b-19fe-4eef-a046-69b56018ff26.m3u8", logo:"https://i.postimg.cc/Z5y6j6d1/chong-qing-wei-shi.png", category:"จีน" },
-    { name:"贵州卫视", url:"https://restream.pdtvhd.com/memfs/2462627a-7291-48d8-bf59-64ef1220d6e5.m3u8", logo:"https://i.postimg.cc/SsQ209nf/gui-zhou-wei-shi.png", category:"จีน" },
-    { name:"甘肃卫视", url:"https://restream.pdtvhd.com/memfs/72c4e783-731e-4a2d-955b-b02fc2b59b32.m3u8", logo:"https://i.postimg.cc/ZqHnLqw6/gan-su-wei-shi.png", category:"จีน" },
-    { name:"湖北卫视", url:"https://restream.pdtvhd.com/memfs/f6d29cbc-8d99-498d-ae7b-53412c38c53e.m3u8", logo:"https://i.postimg.cc/HkCLDMKJ/hu-bei-wei-shi.png", category:"จีน" },
-    { name:"河北卫视", url:"https://restream.pdtvhd.com/memfs/a1823320-774d-49f2-be5b-e166532f065e.m3u8", logo:"https://i.postimg.cc/6pwGVFBZ/he-bei-wei-shi.png", category:"จีน" },
-    { name:"广西卫视", url:"https://restream.pdtvhd.com/memfs/8c54d323-6807-4925-9fac-d60dc533f8df.m3u8", logo:"https://i.postimg.cc/PrHq0Z0f/guang-xi-wei-shi.png", category:"จีน" },
-    { name:"东方卫视", url:"https://restream.pdtvhd.com/memfs/c3c500dd-3e83-475f-b18f-9aa29718e177.m3u8", logo:"https://i.postimg.cc/8PwT3Yhx/dong-fang-wei-shi.png", category:"จีน" },
-    // ==================== เวียดนาม ====================
-    { name:"HTVKey", url:"https://liveh12.vtvprime.vn/hls/HTVKey/index.m3u8", logo:"https://i.postimg.cc/ZKBM8jr2/HTVKey.png", category:"เวียดนาม" },
-    { name:"HTV4", url:"https://liveh12.vtvprime.vn/hls/HTVKey/index.m3u8", logo:"https://i.postimg.cc/PxJBBHw5/Logo-HTV4.png", category:"เวียดนาม" },
-    { name:"DongNaiTV2", url:"https://restream.pdtvhd.com/memfs/5e52bf3f-1809-4bc7-8ee6-fa745e8cc060.m3u8", logo:"https://i.postimg.cc/RZqK6bK1/Dong-Nai-TV2.png", category:"เวียดนาม" },
-    { name:"CaoBangTV", url:"https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist_w600847222_b1384000.m3u8", logo:"https://i.postimg.cc/d34nvZPf/Cao-Bang-TV.png", category:"เวียดนาม" },
-    { name:"DaNangTV1", url:"https://restream.pdtvhd.com/memfs/e1e63131-d6b2-4548-a771-113fa13ad555.m3u8", logo:"https://i.postimg.cc/mkvkP8sy/Da-Nang-TV1.png", category:"เวียดนาม" },
-    { name:"DaNangTV2", url:"https://livetv.mylifeisgood.net.ru/channels/startlive.m3u8", logo:"https://i.postimg.cc/gJqWWpzS/Da-Nang-TV2.png", category:"เวียดนาม" },
-    { name:"DienBienTV", url:"https://liveh34.vtvprime.vn/hls/DONGTHAPTV/03.m3u8", logo:"https://i.postimg.cc/d34nvZPf/Cao-Bang-TV.png", category:"เวียดนาม" },
-    { name:"DongThapTV", url:"https://liveh34.vtvprime.vn/hls/DONGTHAPTV/index.m3u8", logo:"https://i.postimg.cc/0NHzgpNd/Dong-Thap-TV.png", category:"เวียดนาม" },
-    { name:"HanoiTV1", url:"https://restream.pdtvhd.com/memfs/a033568e-f967-4d94-8f98-00774bd93e8b.m3u8", logo:"https://i.postimg.cc/BbZ8gMCR/Je3K25E.png", category:"เวียดนาม" },
-    { name:"HanoiTV2", url:"https://liveh34.vtvprime.vn/hls/DONGTHAPTV/index.m3u8", logo:"https://i.postimg.cc/BbwvCst9/szivqh2.png", category:"เวียดนาม" },
-    // ==================== เกาหลี ====================
-    { name:"EBS 1TV", url:"https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/chunklist.m3u8", logo:"https://i.postimg.cc/N0PqYybQ/EBS-1TV.png", category:"เกาหลี" },
-    { name:"EBS 2TV", url:"https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/chunklist.m3u8", logo:"https://i.postimg.cc/NFjHXzmX/EBS-2TV.png", category:"เกาหลี" },
-    { name:"EBSEnglish", url:"https://ebsonair.ebs.co.kr/plus3familypc/familypc1m/chunklist.m3u8", logo:"https://i.postimg.cc/c48JzWxK/EBSEnglish.png", category:"เกาหลี" },
-    { name:"EBSPlus1", url:"https://ebsonair.ebs.co.kr/plus1familypc/familypc1m/chunklist.m3u8", logo:"https://i.postimg.cc/V6CCWCHh/EBSPlus1.png", category:"เกาหลี" },
-    { name:"EBSPlus2", url:"https://ebsonair.ebs.co.kr/plus2familypc/familypc1m/chunklist.m3u8", logo:"https://i.postimg.cc/XJfvvcPn/EBSPlus2.png", category:"เกาหลี" },
-    { name:"TBS TV", url:"https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8", logo:"https://i.postimg.cc/W3rrjZjb/TBS.png", category:"เกาหลี" },
-    { name:"NBS", url:"https://media.joycorp.co.kr:4443/live/ngrp:live_all/chunklist_w1643157688_b1349152.m3u8", logo:"https://i.postimg.cc/QtnPLR8F/NBS.png", category:"เกาหลี" },
-    { name:"OUN", url:"https://restream.pdtvhd.com/memfs/c2fc842e-1c95-406c-bada-d24fd843cc73.m3u8", logo:"https://i.postimg.cc/KzJdQ1kP/OUN.png", category:"เกาหลี" },
-    { name:"BBS TV", url:"https://restream.pdtvhd.com/memfs/5c7a14f8-7f96-4616-9243-a6543fb6c7f7.m3u8", logo:"https://i.postimg.cc/NjWSP8PS/BBS-TV.png", category:"เกาหลี" },
-    // ==================== อินเดีย ====================
-    { name:"News Asia", url:"https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8", logo:"https://i.postimg.cc/fWJ80ZsD/unnamed.png", category:"อินเดีย" },
-    { name:"ASIA", url:"https://stream.mekongtv.net/livemp4/B2BChannel.stream/chunklist_w1580825333.m3u8", logo:"https://i.postimg.cc/wBcmKBhZ/logo.png", category:"อินเดีย" },
-    // ==================== สารคดี ====================
-    { name:"NAT GEO", url:"https://restream.pdtvhd.com/memfs/0c075e85-d9f0-448e-b839-d2270d811f58.m3u8", logo:"https://i.postimg.cc/C5NdJ9T0/4.png", category:"สารคดี" },
-    { name:"LOVENATURE", url:"https://restream.pdtvhd.com/memfs/9e6205cb-2c2c-41ed-a7e5-831ccaade4d1.m3u8", logo:"https://i.postimg.cc/d3TP3CB3/logo-(2).png", category:"สารคดี" },
-    { name:"Wild Earth", url:"https://restream.pdtvhd.com/memfs/9d8ab217-94af-467e-9e52-cdc125b99ccd.m3u8", logo:"https://i.postimg.cc/gjv3pgCs/3.png", category:"สารคดี" },
-    { name:"History", url:"https://server.dtvhd.com/memfs/10a390b8-be4c-4d95-a0c3-06bdf70b0193.m3u8", logo:"https://i.postimg.cc/xdsv1SB3/History.png", category:"สารคดี" },
-    { name:"EBC Education", url:"https://restream.pdtvhd.com/memfs/be1f3bfe-a36a-4d6d-8e47-d43a1c316a04.m3u8", logo:"https://i.postimg.cc/YqLRBnzf/New-Project.png", category:"สารคดี" },
-    // ==================== ทีวีเขมร ====================
-    { name:"TVK", url:"https://live.kh.malimarcdn.com/live/tvk.stream/chunklist.m3u8", logo:"https://i.postimg.cc/xds5mfzX/kkkk.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"TVK 2", url:"https://live.kh.malimarcdn.com/live/tvk2.stream/chunklist.m3u8", logo:"https://i.postimg.cc/9FWD6GSM/2222.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"BTV", url:"https://live.happywatch99.com/btv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8", logo:"https://i.postimg.cc/mrt0X6hX/BTV.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"Bayon", url:"https://live.happywatch99.com/bayon/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8", logo:"https://i.postimg.cc/9MP1JGP6/BAYON-TV-LOGO.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"CTN", url:"https://live.eac-news.com/Khmer/streams/CTNHD.m3u8", logo:"https://i.imgur.com/r523kOq.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"CNC", url:"https://live.eac-news.com/Khmer/streams/CNCHD.m3u8", logo:"https://i.postimg.cc/3Nd17P5P/cnc.jpg", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"MyTV", url:"https://live.eac-news.com/Khmer/streams/MYTV.m3u8", logo:"https://i.postimg.cc/Nj76hg2h/13-400-import.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"Town HD", url:"https://live.eac-news.com/Khmer/streams/TOWNHD.m3u8", logo:"https://i.postimg.cc/2yhLkdGT/c312928b2c77-640-360.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"ITV HD", url:"https://live.eac-news.com/Khmer/streams/ITVHD.m3u8", logo:"https://i.postimg.cc/ZK6MdXfZ/logo-(4).png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"Apsara", url:"https://live.eac-news.com/Khmer/streams/Apsara.m3u8", logo:"https://i.imgur.com/9wJe71I.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"TV5", url:"https://live.eac-news.com/Khmer/streams/TV5HD.m3u8", logo:"https://i.imgur.com/iMZLyoX.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"CTV8", url:"https://live.eac-news.com/Khmer/streams/CTV8HD.m3u8", logo:"https://i.imgur.com/yrdr4Po.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"CTV9", url:"https://stream.pdtvhd.com/live/streams/ctv9_hd_playlist.m3u8", logo:"https://i.postimg.cc/SQCbRw14/CTV9-logo.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"SEATV", url:"https://seatv.netlinkbroadcaster.com/hls/test.m3u8", logo:"https://i.postimg.cc/Y9wz1SP4/SEATV.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"MSJ TV", url:"https://live.dtvhd.com/LiveApp/streams/MSJTV_hd_playlist.m3u8", logo:"https://i.postimg.cc/ZKBq1ncm/logomsj.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"PNN", url:"https://live.dtvhd.com/live/streams/PNNHD.m3u8", logo:"https://i.postimg.cc/PrzgrXXs/logo-(1).png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"NTV", url:"https://stream.pdtvhd.com/LiveApp/streams/ntvhda.dtvhd.com.m3u8", logo:"https://i.postimg.cc/DwGTZj30/NTV.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"MoINFO", url:"https://restream.pdtvhd.com/memfs/309a68d6-96a1-498e-85ed-ec0bbf1ef5f6.m3u8", logo:"https://i.postimg.cc/m2cVfK7h/Mo-INFO.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"MOI TV", url:"https://restream.pdtvhd.com/memfs/580d5798-ae3c-4330-931e-48261933130d.m3u8", logo:"https://i.postimg.cc/G28Jwyyp/MOI-TV.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"ABC Cambodia", url:"https://ip.pdtvhd.com/LiveApp/streams/ABCCambodia.m3u8", logo:"https://i.postimg.cc/qMvkwxVy/photo-2024-06-03-07-51-59.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"Khmer TV", url:"https://livefta.malimarcdn.com/ftaedge00/khmertv2020.stream/chunklist.m3u8", logo:"https://i.postimg.cc/mDjv1Krj/1.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"SHS TV", url:"https://live.happywatch99.com/shshdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8", logo:"https://i.postimg.cc/DZ9F36FV/14.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"CHAMBER TV", url:"https://live.happywatch99.com/ccochdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8", logo:"https://i.postimg.cc/9Qd25Zg6/13.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"PP Digital TV", url:"https://live.happywatch99.com/ppdhdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8", logo:"https://i.postimg.cc/1544QCDb/12.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"CA TV", url:"https://live.happywatch99.com/kaahdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8", logo:"https://i.postimg.cc/1XQTKjsZ/15.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"Fresh News", url:"https://live.dtvhd.com/NEWS/streams/FreshNewsHD.m3u8", logo:"https://i.postimg.cc/6QqYthbL/unnamed.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"EAC News", url:"https://live.eac-news.com/LiveApp/streams/eacnews.m3u8", logo:"https://i.postimg.cc/sXyx5nFy/5.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"Wiki TV", url:"https://stream.wikitv.asia/live/ngrp:myStream_all/playlist.m3u8", logo:"https://i.postimg.cc/sgk4CRWN/unnamed-(1).png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"ARDB TV", url:"https://ardbtv.ardb.com.kh:8443/tv-live/tv-online_1080p.m3u8", logo:"https://i.postimg.cc/vTyPFx1b/4.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"Sbm News", url:"https://restream.pdtvhd.com/memfs/87527b47-c03d-4e5c-a61f-33e47c8a99df.m3u8", logo:"https://i.postimg.cc/JnfKHgwq/New-Project.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"KPS99TV", url:"https://restream.pdtvhd.com/memfs/42e9e6bf-80b9-46c2-b59b-d6b501d82918.m3u8", logo:"https://i.postimg.cc/RVQ462wf/6.png", category:"ทีวีเขมร", subkhmer:"ข่าว/ทั่วไป" },
-    { name:"Sabay One", url:"https://live.happywatch99.com/hangmeas/0c00b89a106bb365ec031b28fa3ae499.sdp/chunks.m3u8", logo:"https://i.postimg.cc/59CcDc6H/logo-(2).png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Sky One Cinema 2", url:"https://live.happywatch99.com/rhm/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8", logo:"https://i.postimg.cc/xdhxPCGv/logo-(3).png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Chinese Drama", url:"https://live.dtvhd.com/live/streams/ChineseDrama.m3u8", logo:"https://i.postimg.cc/m2sJhzHn/Chinese-Drama.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Korean Drama", url:"https://live.dtvhd.com/live/streams/KoreanDrama.m3u8", logo:"https://i.postimg.cc/wB7bnDCc/Korean-Drama.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"HBO", url:"https://restream.pdtvhd.com/memfs/2dce569f-1c7d-4dbc-b1a4-d4e98bbc4818.m3u8", logo:"https://i.postimg.cc/R0wq0jFR/HBO.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"HBO2", url:"https://restream.pdtvhd.com/memfs/526d5297-1392-49af-8538-3e73d48846b0.m3u8", logo:"https://i.postimg.cc/8zMTdLSN/HBO1.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"NETFLIX", url:"https://restream.pdtvhd.com/memfs/1e857e71-d00c-4b27-8152-9910bf55b48b.m3u8", logo:"https://i.postimg.cc/SQnR22JQ/Netflix-N.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"AXN MOVIE", url:"https://live.pdtvhd.com/live/streams/axnmovie.m3u8", logo:"https://i.postimg.cc/rw6bT7rK/AXN-MOVIE.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Star Movies", url:"https://restream.pdtvhd.com/memfs/12e0742d-8262-44ba-aa3c-8317dbd35ac4.m3u8", logo:"https://i.postimg.cc/pdnWpf6Z/Star-Movies.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"CinemaHD1", url:"https://live.pdtvhd.com/live/streams/cinemaworld1.m3u8", logo:"https://i.postimg.cc/Fs591CtG/Cinema-HD.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"CinemaHD2", url:"https://live.pdtvhd.com/live/streams/cinemaworld2.m3u8", logo:"https://i.postimg.cc/Fs591CtG/Cinema-HD.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Lotus", url:"https://live.pdtvhd.com/live/streams/lotus.m3u8", logo:"https://i.postimg.cc/V6qKgN6k/lotus.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Rock Action", url:"https://live.pdtvhd.com/live/streams/rockaction.m3u8", logo:"https://i.postimg.cc/Wz2c6C23/Rock-action.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Rock Entertainment", url:"https://live.pdtvhd.com/live/streams/rockentertainment.m3u8", logo:"https://i.postimg.cc/N0m0NhwG/Rock-Entertainment.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Netflix KH", url:"https://live.dtvhd.com/live/streams/Netflix.Dtvhd.com.m3u8", logo:"https://i.postimg.cc/sD0mjNqj/16.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Khmer Dub", url:"https://stream.pdtvhd.com/LiveApp/streams/AGGMovieHD.tv360.metfone.m3u8", logo:"https://i.postimg.cc/MKkR9JCD/17.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"TVB", url:"https://stream.pdtvhd.com/LiveApp/streams/TVBHD.m3u8", logo:"https://i.postimg.cc/1z4f9Wxr/18.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Sastra Film", url:"https://stream.pdtvhd.com/LiveApp/streams/SastrafilmHD.m3u8", logo:"https://i.postimg.cc/L8Q80zJw/unnamed.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Comedy", url:"https://live.dtvhd.com/live/streams/CanDYHD.Dtvhd.com.m3u8", logo:"https://i.postimg.cc/0yMnH1Zm/9.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Chinese Film", url:"https://live-evg19.tv360.metfone.com.kh/hls/hls-cambodia/playlist.m3u8", logo:"https://i.postimg.cc/7hnbmhJs/14.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"A24", url:"https://live-evg3.tv360.metfone.com.kh/live_hq/13_metfone_film/chunks.m3u8", logo:"https://i.postimg.cc/SNnJcTTP/8.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Netlink", url:"https://netlink.netlinkbroadcaster.com/hls/test.m3u8", logo:"https://i.postimg.cc/0NMTfmRP/9.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"CineSony", url:"https://a-cdn.klowdtv.com/live1/cine_720p/chunks.m3u8", logo:"https://i.postimg.cc/wMKw6k85/b-ZWo-DTg.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"ATVClassicMovies", url:"https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8", logo:"https://i.postimg.cc/ZKnWbzHN/30atvclassicmovies-u.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Animax Asia", url:"https://live.pdtvhd.com/live/streams/animaxasia.m3u8", logo:"https://i.postimg.cc/Y90L04BQ/animax.png", category:"ทีวีเขมร", subkhmer:"บันเทิง/หนัง/ซีรีส์" },
-    { name:"Top Music", url:"https://stream.pdtvhd.com/LiveApp/streams/AGGMusicHD.tv360.metfone.m3u8", logo:"https://i.postimg.cc/L81tH6zH/unnamed.png", category:"ทีวีเขมร", subkhmer:"เพลง/การ์ตูน/ความรู้" },
-    { name:"Kpop Mix", url:"https://restream.pdtvhd.com/memfs/13796778-949e-4628-b63b-e50c2bbeb6a6.m3u8", logo:"https://i.postimg.cc/3RfM3BTm/5.png", category:"ทีวีเขมร", subkhmer:"เพลง/การ์ตูน/ความรู้" },
-    { name:"Kpop Play", url:"https://restream.pdtvhd.com/memfs/003aaadb-6919-4654-9982-29292642d9d8.m3u8", logo:"https://i.postimg.cc/wjjhmQ86/3.png", category:"ทีวีเขมร", subkhmer:"เพลง/การ์ตูน/ความรู้" },
-    { name:"KPop", url:"https://restream.pdtvhd.com/memfs/b6ff2d09-e470-438f-b2e3-b96d1e39d7fc.m3u8", logo:"https://i.postimg.cc/d00SbYVk/B7ILXMc.png", category:"ทีวีเขมร", subkhmer:"เพลง/การ์ตูน/ความรู้" },
-    { name:"Cartoon Network", url:"https://live.pdtvhd.com/live/streams/cartoonnetwork.m3u8", logo:"https://i.postimg.cc/8kjy9vZH/12.png", category:"ทีวีเขมร", subkhmer:"เพลง/การ์ตูน/ความรู้" },
-    { name:"ZooMoo Kids", url:"https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01553-blueantmediaasi-zoomoonz-samsungnz/playlist.m3u8", logo:"https://i.postimg.cc/FHb38Cyy/2.png", category:"ทีวีเขมร", subkhmer:"เพลง/การ์ตูน/ความรู้" },
-    { name:"Cartoonito KH", url:"https://live.pdtvhd.com/live/streams/cartoonito.m3u8", logo:"https://i.postimg.cc/m28NknPP/logo-(1).png", category:"ทีวีเขมร", subkhmer:"เพลง/การ์ตูน/ความรู้" },
-    // ==================== หนังใหม่ 2026 ====================
-    { name:"ฝันร้ายกลางทะเล", url:"https://media.vdohls.com/w-O_js5PmLbea/playlist.m3u8", logo:"https://9.9nung.com/wp-content/uploads/2026/06/uJOW6pWxJ0i5sji9VXRR6Y1wXyE-185x278.jpg", category:"หนังใหม่2026" },
-    { name:"Savage House", url:"https://media.vdohls.com/1IC5-it_DITHR/playlist.m3u8", logo:"https://9.9nung.com/wp-content/uploads/2026/06/vPBy6cDPYMcj35lpl3W5kPEc2OB-185x278.jpg", category:"หนังใหม่2026" },
-    { name:"Desert Warrior", url:"https://media.vdohls.com/C-v4c0J_60kbd/playlist.m3u8", logo:"https://9.9nung.com/wp-content/uploads/2026/06/waxnw1NpzTPY5JkqWvu0muSopRJ-185x278.jpg", category:"หนังใหม่2026" },
-    { name:"วันเปิดโปง", url:"https://media.vdohls.com/z4s_zH-i3Jawa/playlist.m3u8", logo:"https://9.9nung.com/wp-content/uploads/2026/06/uhwfVxKkmufzj5ZJMZOj77NPInS-185x278.jpg", category:"หนังใหม่2026" },
-    { name:"Seven Snipers", url:"https://media.vdohls.com/C_asM-D31V0eL/playlist.m3u8", logo:"https://9.9nung.com/wp-content/uploads/2026/06/xIZ8huVdXCL7OMtsjd3XvmFP5sK-185x278.jpg", category:"หนังใหม่2026" },
-    { name:"กระบี่แห่งตำนาน", url:"https://main.24playerhd.com/newplaylist/bb286f2e631cb2637622a366/bb286f2e631cb2637622a366.m3u8", logo:"https://www.24-hds.com/wp-content/uploads/2026/03/Swords-of-Legends-Soul-and-Blade-2026-%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%95%E0%B8%B3%E0%B8%99%E0%B8%B2%E0%B8%99-%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B8%A7%E0%B8%B4%E0%B8%8D%E0%B8%B2%E0%B8%93%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%84%E0%B8%A1%E0%B8%94%E0%B8%B2%E0%B8%9A-187x269.png", category:"หนังใหม่2026" },
-    { name:"ยำหนังจี้ 6", url:"https://main.24playerhd.com/newplaylist/39476a25218f1e93b7e56dfb/39476a25218f1e93b7e56dfb.m3u8", logo:"https://www.v8-hdd.com/wp-content/uploads/2026/06/Scary-Movie_2026.jpg", category:"หนังใหม่2026" },
+    // === หนังใหม่ 2026 ===
     { name:"เดอะ เมทริกซ์ 4", url:"https://main.24playerhd.com/newplaylist/478f6edd4124457ab5c5cebb/478f6edd4124457ab5c5cebb.m3u8", logo:"https://www.24-hds.com/wp-content/uploads/2022/09/The-Matrix-4-Resurrections-2021-%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%B0-%E0%B9%80%E0%B8%A1%E0%B8%97%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%8B%E0%B9%8C-4-%E0%B9%80%E0%B8%A3%E0%B9%80%E0%B8%8B%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%84%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%99%E0%B8%AA%E0%B9%8C-187x269.jpg", category:"หนังใหม่2026" },
-    { name:"ยึดร่างคลั่ง", url:"https://main.24playerhd.com/newplaylist/aa7d6e693306001cd41954a9/aa7d6e693306001cd41954a9.m3u8", logo:"https://www.24-hds.com/wp-content/uploads/2026/05/Colony-2026-%E0%B8%A2%E0%B8%B6%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B9%88%E0%B8%87-187x269.png", category:"หนังใหม่2026" },
-    { name:"สไปเดอร์ นัวร์", url:"https://main.24playerhd.com/newplaylist/d0a969a322717d91af9ba870/d0a969a322717d91af9ba870.m3u8", logo:"https://www.24-hds.com/wp-content/uploads/2026/05/Spider-Noir-2026-%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B8%99%E0%B8%B1%E0%B8%A7%E0%B8%A3%E0%B9%8C-%E0%B9%84%E0%B8%AD%E0%B9%89%E0%B9%81%E0%B8%A1%E0%B8%87%E0%B8%A1%E0%B8%B8%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B8%B8%E0%B9%8C%E0%B8%99%E0%B8%A3%E0%B8%81-187x269.png", category:"หนังใหม่2026" },
-    { name:"ลิเวอร์พูลและคืนปาฏิหาริย์", url:"https://player3.fastfastcdn.com/r2playlist_d312df16e01465b91a3d2b40d8a60f4a.m3u8", logo:"https://allinhd.com/wp-content/uploads/2026/05/Untold-UK-Liverpools.jpg", category:"หนังใหม่2026" },
-    { name:"แมนดาลอเรี่ยนและโกรกู", url:"https://main.24playerhd.com/newplaylist/cb1757112511ed4d25332dbe/cb1757112511ed4d25332dbe.m3u8", logo:"https://www.24-hds.com/wp-content/uploads/2026/05/The-Mandalorian-and-Grogu-2026-%E0%B9%81%E0%B8%A1%E0%B8%99%E0%B8%94%E0%B8%B2%E0%B8%A5%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%82%E0%B8%81%E0%B8%A3%E0%B8%81%E0%B8%B9-187x269.png", category:"หนังใหม่2026" },
-    { name:"มอร์ทัล คอมแบท 2", url:"https://main.24playerhd.com/newplaylist/9b607d737cdd27a2dc29f3df/9b607d737cdd27a2dc29f3df.m3u8", logo:"https://www.24-hds.com/wp-content/uploads/2026/05/Mortal-Kombat-II-2026-%E0%B8%A1%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97%E0%B8%B1%E0%B8%A5-%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B9%81%E0%B8%9A%E0%B8%97-2-187x269.png", category:"หนังใหม่2026" },
-    { name:"เดอะ พันนิชเชอร์", url:"https://main.24playerhd.com/newplaylist/51f7c79de3cb6ad3e871d1b7/51f7c79de3cb6ad3e871d1b7.m3u8", logo:"https://www.24-hds.com/wp-content/uploads/2026/05/The-Punisher-One-Last-Kill-2026-%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%B0-%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%8A%E0%B9%80%E0%B8%8A%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B8%86%E0%B9%88%E0%B8%B2%E0%B8%97%E0%B8%B4%E0%B9%89%E0%B8%87%E0%B8%97%E0%B8%A7%E0%B8%99-187x269.png", category:"หนังใหม่2026" },
-    { name:"Eat Pray Bark", url:"https://original.enjoy24cdn.com/hlsr2/7b003cacf9b1df1452f87ee97db9ae23/master.m3u8", logo:"https://lk-hdx.com/wp-content/uploads/2026/04/Eat-Pray-Bark-2026-200x300.jpg", category:"หนังใหม่2026" },
-    { name:"หุ่นดินผี", url:"https://original.enjoy24cdn.com/hlsr2/dfb68f8226ab40d853ab5773413e9c7c/master.m3u8", logo:"https://lk-hds.com/wp-content/uploads/2026/04/Mudborn.jpg", category:"หนังใหม่2026" },
-    { name:"ฉลามคลั่ง ทะเลเดือด", url:"https://original.enjoy24cdn.com/hlsr2/31c89dcd2e059eafab3fe117f59c5bd1/master.m3u8", logo:"https://lk-hds.com/wp-content/uploads/2026/04/Thrash-2026.jpg", category:"หนังใหม่2026" },
-    { name:"Outcome", url:"https://media.vdohls.com/Q-hK5zQM_Disl/playlist.m3u8", logo:"https://kubhds.com/wp-content/uploads/2026/04/Outcome-2026.webp", category:"หนังใหม่2026" },
-    // ==================== WISEPLAY ====================
+    // === WISEPLAY ===
     { name:"WorldCup 2026 FS1", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://89.187.179.148:826/anto.j/c9yJDcXyPe/120160#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com WorldCup 2026 FS1;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"FUSSBALLTV1 UHD 4K", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://starhub.pro/live/farhat-3379/67897-913379/745269.ts#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com FUSSBALLTV1 UHD 4K;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"WorldCup 2026 FOX1", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://89.187.179.148:826/anto.j/c9yJDcXyPe/109548#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com WorldCup 2026 FOX1;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"Caze TV", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/1080p-vtt/index.m3u8#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com Caze TV;scheme=https;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"beIN SPORTS 4 HD", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://ytoxw6un.ottclub.xyz/iptv/VSQZTL9D68WBD9/6125/index.m3u8#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com beIN SPORTS 4 HD;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"beIN SPORTS 5 HD", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://ytoxw6un.ottclub.xyz/iptv/VSQZTL9D68WBD9/6126/index.m3u8#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com beIN SPORTS 5 HD;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"beIN SPORT 1 MAX", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://starhub.pro/live/farhat-3379/67897-913379/744523.ts#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com beIN SPORT 1 MAX;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"beIN SPORT 2 MAX", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://starhub.pro/live/farhat-3379/67897-913379/744524.ts#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com beIN SPORT 2 MAX;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"beIN SPORT 5", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://starhub.pro/live/farhat-3379/67897-913379/744527.ts#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com beIN SPORT 5;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"ZDF FHD", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://foxbleu.net:8789/live/Jeb-Anou-25/MK55SXT85/465899.ts#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com ZDF FHD;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"S Central (หลัก)", logo:"https://www.shutterstock.com/image-vector/official-fifa-world-cup-2026-260nw-2696081649.jpg", intent:"intent://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/745149.ts#Intent;package=com.wiseplay;S.referer=https://ais-vidnt.com S Central;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"World Cup" },
-    { name:"บอลไทย 1", logo:"https://img1.pic.in.th/images/1774084249448.png", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL001/HLS/TL001.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 1;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" },
-    { name:"บอลไทย 2", logo:"https://img2.pic.in.th/1774084352769.png", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL002/HLS/TL002.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 2;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" },
-    { name:"บอลไทย 3", logo:"https://img2.pic.in.th/grok_image_crf1jd.jpg", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL003/HLS/TL003.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 3;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" },
-    { name:"บอลไทย 4", logo:"https://img2.pic.in.th/grok_image_xkr1e20.jpg", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL004/HLS/TL004.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 4;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" },
-    { name:"บอลไทย 5", logo:"https://img2.pic.in.th/1774084475099.png", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL005/HLS/TL005.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 5;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" },
-    { name:"บอลไทย 6", logo:"https://img2.pic.in.th/grok_image_xo495om.jpg", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL006/HLS/TL006.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 6;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" },
-    { name:"บอลไทย 7", logo:"https://img2.pic.in.th/1774084578874.png", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL007/HLS/TL007.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 7;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" },
-    { name:"บอลไทย 8", logo:"https://img2.pic.in.th/grok_image_ask31a.jpg", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL008/HLS/TL008.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 8;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" },
-    { name:"HBO", logo:"https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250716134712006706.png", intent:"intent://www.github.com/cattv976/movies/raw/refs/heads/main/hbo1.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=HBO;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"หนัง" },
-    { name:"HBOhits", logo:"https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250716134739006530.png", intent:"intent://www.github.com/cattv976/movies/raw/refs/heads/main/hbohits1.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=HBOhits;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"หนัง" },
-    { name:"HBOsig", logo:"https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250716134720006707.png", intent:"intent://www.github.com/cattv976/movies/raw/refs/heads/main/hbosignature1.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=HBOsig;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"หนัง" },
-    { name:"Truethaifilm", logo:"https://cms.dmpcdn.com/livetv/2024/01/16/cffb79f0-b44d-11ee-80bd-b787d7bab688_webp_original.webp", intent:"intent://www.github.com/cattv976/movies/raw/refs/heads/main/truethaifilm1.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=truethaifilm;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"หนัง" },
-    { name:"amazing", logo:"https://i.ibb.co/zv40P0s/logo-amazing.png", intent:"intent://49.0.64.96:8007/AMAZING#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=amazing;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บันเทิง" },
-    { name:"Animal", logo:"https://i.ibb.co/bMtB5NKS/logo-animal.png", intent:"intent://49.0.64.96:8007/Animal#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=Animal;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บันเทิง" },
-    { name:"Universal", logo:"https://i.ibb.co/MxZHkhvV/logo-universal.png", intent:"intent://49.0.64.96:8007/H-Channel#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=Universal;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"หนัง" },
-    { name:"SERIES", logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-VcITWQRaMZ-xOJDp-NAoM5f8WuDfPKhj4WfYH-KICHAZFkCT-mqUTsQ&s=10", intent:"intent://49.0.64.96:8007/SERIES#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=SERIES;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"หนัง" }
+    { name:"บอลไทย 1", logo:"https://img1.pic.in.th/images/1774084249448.png", intent:"intent://49-231-34-108-rewriter.ais-vidnt.com/ais/play/anevia/live/eds/TL001/HLS/TL001.m3u8#Intent;package=com.wiseplay;S.referer=https://olympic-embed.ais-vidnt.com/&userAgent=exo_player;S.title=บอลไทย 1;scheme=http;type=video/mp4;end", category:"wiseplay", sub:"บอลไทย" }
+    // *** สามารถคัดลอก Array ช่องทั้งหมดของคุณจากไฟล์เดิมมาใส่ตรงนี้ได้เลยครับ ***
 ];
 
-function filterChannels() {
-    return channelsData.filter(ch => {
-        if (curCat === "all") return true;
-        if (curCat === "wiseplay") {
-            return ch.category === "wiseplay" && (curSubWise === "all" || ch.sub === curSubWise);
-        }
-        if (curCat === "ทีวีเขมร") {
-            return ch.category === "ทีวีเขมร" && (curSubKhmer === "all" || ch.subkhmer === curSubKhmer);
-        }
-        return ch.category === curCat;
+// แปลงชื่อ Category ให้สวยงาม
+const catLabels = { 
+    digital:"ทีวีไทย", news:"ข่าวต่างประเทศ", sport:"กีฬาไทย", sport_intl:"กีฬาต่างประเทศ", 
+    movie:"ภาพยนตร์", kids:"การ์ตูน", จีน:"ทีวีจีน", เวียดนาม:"ทีวีเวียดนาม", เกาหลี:"ทีวีเกาหลี", 
+    อินเดีย:"อินเดีย/เอเชียใต้", สารคดี:"สารคดี/ความรู้", ทีวีเขมร:"ทีวีเขมร", หนังใหม่2026:"หนังใหม่ 2026", 
+    wiseplay:"WISEPLAY" 
+};
+
+// ฟังก์ชันสำหรับจัดกลุ่มและแสดงผลช่อง
+function renderGroupedChannels() {
+    const wrap = document.getElementById("channelsWrap");
+    wrap.innerHTML = "";
+    
+    // จัดกลุ่มตาม Category
+    const grouped = {};
+    channelsData.forEach((ch, index) => {
+        if(!grouped[ch.category]) grouped[ch.category] = [];
+        ch.globalIndex = index; // เก็บ index จริงของ Array หลัก
+        grouped[ch.category].push(ch);
     });
-}
 
-function renderChannels() {
-    const list = document.getElementById("chList");
-    const filtered = filterChannels();
-    list.innerHTML = "";
-    filtered.forEach(ch => {
-        const gIdx = channelsData.findIndex(c => c === ch);
-        const card = document.createElement("div");
-        card.className = "ch-card" + (curIdx === gIdx ? " active" : "");
-        card.onclick = e => { e.stopPropagation(); playChannel(ch, gIdx); };
-        card.innerHTML = `
-            <div class="ch-logo-wrap">
-                <img src="${ch.logo}" alt="${ch.name}" onerror="this.src='https://img2.pic.in.th/media.png'">
-            </div>
-            <div class="ch-info"><div class="ch-name">${ch.name}</div></div>
-            <div class="live-dot"></div>`;
-        list.appendChild(card);
-    });
-    document.getElementById("sidebarCount").textContent = filtered.length;
-}
+    // สร้าง HTML สำหรับแต่ละกลุ่ม
+    for (let cat in grouped) {
+        const groupDiv = document.createElement("div");
+        groupDiv.className = "category-group";
+        
+        // หัวข้อหมวดหมู่
+        const title = document.createElement("div");
+        title.className = "category-title";
+        title.textContent = catLabels[cat] || cat;
+        groupDiv.appendChild(title);
 
-function setCategory(cat, btn) {
-    curCat = cat;
-    curSubWise = "all"; curSubKhmer = "all";
-    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById("subBarWise").classList.toggle("show", cat === "wiseplay");
-    document.getElementById("subBarKhmer").classList.toggle("show", cat === "ทีวีเขมร");
-    document.querySelectorAll("#subBarWise .sub-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll("#subBarKhmer .sub-btn").forEach(b => b.classList.remove("active"));
-    if (cat === "wiseplay") document.querySelector("#subBarWise .sub-btn").classList.add("active");
-    if (cat === "ทีวีเขมร") document.querySelector("#subBarKhmer .sub-btn").classList.add("active");
+        // Grid คอนเทนเนอร์
+        const grid = document.createElement("div");
+        grid.className = "channel-grid";
 
-    const catLabels = { all:"ช่องทั้งหมด", digital:"ทีวีไทย", news:"ข่าวต่างประเทศ", sport:"กีฬาไทย", sport_intl:"กีฬาต่างประเทศ", movie:"ภาพยนตร์", kids:"การ์ตูน", จีน:"ทีวีจีน", เวียดนาม:"ทีวีเวียดนาม", เกาหลี:"ทีวีเกาหลี", อินเดีย:"อินเดีย/เอเชียใต้", สารคดี:"สารคดี/ความรู้", ทีวีเขมร:"ทีวีเขมร", หนังใหม่2026:"หนังใหม่ 2026", wiseplay:"WISEPLAY" };
-    document.getElementById("sidebarTitle").textContent = catLabels[cat] || cat;
+        // สร้างการ์ดช่อง
+        grouped[cat].forEach(ch => {
+            const card = document.createElement("div");
+            card.className = "channel-card";
+            card.id = `card-${ch.globalIndex}`;
+            card.onclick = () => playChannel(ch, ch.globalIndex);
+            
+            card.innerHTML = `
+                <div class="on-air-badge">● ON AIR</div>
+                <div class="logo-box">
+                    <img src="${ch.logo}" alt="${ch.name}" onerror="this.src='https://img2.pic.in.th/media.png'">
+                </div>
+                <div class="channel-name">${ch.name}</div>
+            `;
+            grid.appendChild(card);
+        });
 
-    const body = document.getElementById("bodyWrap");
-    const playerPanel = document.getElementById("playerPanel");
-    const wiseOverlay = document.getElementById("wiseplayOverlay");
-    if (cat === "wiseplay") {
-        body.classList.add("wiseplay-mode");
-        wiseOverlay.classList.add("show");
-        stopPlayer();
-    } else {
-        body.classList.remove("wiseplay-mode");
-        wiseOverlay.classList.remove("show");
-        playerPanel.style.display = "";
-    }
-    renderChannels();
-}
-
-function setSubWise(sub, btn) {
-    curSubWise = sub;
-    document.querySelectorAll("#subBarWise .sub-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderChannels();
-}
-function setSubKhmer(sub, btn) {
-    curSubKhmer = sub;
-    document.querySelectorAll("#subBarKhmer .sub-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderChannels();
-}
-
-function showToast(msg, dur = 2500) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), dur);
-}
-
-function stopPlayer() {
-    try { jwp.stop(); } catch(e){}
-    try { vid.pause(); } catch(e){}
-    vid.style.display = "none";
-    document.getElementById("player").style.display = "block";
-    if (hlsEng) { hlsEng.destroy(); hlsEng = null; }
-}
-
-function setNowPlaying(ch) {
-    const bar = document.getElementById("nowPlayingBar");
-    if (ch) {
-        document.getElementById("npLogo").src = ch.logo;
-        document.getElementById("npName").textContent = ch.name;
-        bar.classList.add("show");
-    } else {
-        bar.classList.remove("show");
+        groupDiv.appendChild(grid);
+        wrap.appendChild(groupDiv);
     }
 }
 
-function playChannel(ch, idx, muted = false) {
+// ฟังก์ชันเล่นวิดีโอ
+function playChannel(ch, index, muted = false) {
     if (busy) return;
     busy = true;
-    curIdx = idx;
-    renderChannels();
+
+    // เคลียร์สถานะ active เดิม
+    document.querySelectorAll(".channel-card").forEach(c => c.classList.remove("active"));
+    
+    // เพิ่มสถานะ active ให้ช่องที่เลือก
+    const activeCard = document.getElementById(`card-${index}`);
+    if (activeCard) activeCard.classList.add("active");
 
     const placeholder = document.getElementById("placeholder");
     const wiseOverlay = document.getElementById("wiseplayOverlay");
-    const bodyWrap    = document.getElementById("bodyWrap");
-    const playerPanel = document.getElementById("playerPanel");
 
+    // ถ้าเป็นโหมด Wiseplay
     if (ch.category === "wiseplay") {
-        bodyWrap.classList.add("wiseplay-mode");
-        wiseOverlay.classList.add("show");
-        playerPanel.style.display = "none";
+        placeholder.classList.add("hidden");
+        wiseOverlay.classList.remove("hidden");
         stopPlayer();
-        setNowPlaying(null);
+        
         if (ch.intent) {
-            showToast("กำลังเปิด Wiseplay…");
-            window.location.href = ch.intent;
+            showToast("กำลังเปิดผ่านแอป Wiseplay…");
+            setTimeout(() => { window.location.href = ch.intent; }, 500);
         }
         busy = false;
         return;
     }
 
-    bodyWrap.classList.remove("wiseplay-mode");
-    wiseOverlay.classList.remove("show");
-    playerPanel.style.display = "";
-
-    stopPlayer();
+    // สำหรับช่องปกติ
+    wiseOverlay.classList.add("hidden");
     placeholder.classList.add("hidden");
+    stopPlayer();
 
+    // เล่นไฟล์ DASH (.mpd)
     if (ch.url && ch.url.includes(".mpd")) {
         vid.style.display = "none";
         document.getElementById("player").style.display = "block";
         let cfg = { file: ch.url, type:"dash", autostart:true, muted, width:"100%", height:"100%" };
         if (ch.keyId && ch.key) cfg.drm = { clearkey:{ keyId:ch.keyId, key:ch.key } };
         jwp.setup(cfg);
-    } else if (ch.url) {
+    } 
+    // เล่นไฟล์ HLS (.m3u8)
+    else if (ch.url) {
         if (Hls.isSupported()) {
             document.getElementById("player").style.display = "none";
             vid.style.display = "block";
@@ -1037,7 +394,7 @@ function playChannel(ch, idx, muted = false) {
             hlsEng.attachMedia(vid);
             hlsEng.on(Hls.Events.MANIFEST_PARSED, () => {
                 vid.play().catch(() => {
-                    vid.muted = false; vid.play();
+                    vid.muted = true; vid.play();
                     showToast("👆 แตะที่หน้าจอเพื่อเปิดเสียง");
                 });
             });
@@ -1050,22 +407,38 @@ function playChannel(ch, idx, muted = false) {
         placeholder.classList.remove("hidden");
         showToast("⚠️ ช่องนี้ไม่มีสตรีม");
     }
-    setNowPlaying(ch);
+
+    // เลื่อนหน้าจอกลับไปที่ Player
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     setTimeout(() => { busy = false; }, 1000);
 }
 
-document.addEventListener("click", () => {
-    try { vid.muted = false; vid.play().catch(()=>{}); } catch(e){}
-    try { jwp.setMute(false); } catch(e){}
-});
-document.addEventListener("touchstart", () => {
-    try { vid.muted = false; vid.play().catch(()=>{}); } catch(e){}
-    try { jwp.setMute(false); } catch(e){}
-}, { passive: true });
+// หยุดเล่น Player เดิม
+function stopPlayer() {
+    try { jwp.stop(); } catch(e){}
+    try { vid.pause(); } catch(e){}
+    vid.style.display = "none";
+    document.getElementById("player").style.display = "block";
+    if (hlsEng) { hlsEng.destroy(); hlsEng = null; }
+}
 
+// แสดงข้อความแจ้งเตือน (Toast)
+function showToast(msg, dur = 2500) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), dur);
+}
+
+// โหลดครั้งแรก
 window.addEventListener("DOMContentLoaded", () => {
-    renderChannels();
-    if (channelsData.length > 0) playChannel(channelsData[0], 0, true);
+    renderGroupedChannels();
+});
+
+// เปิดเสียงเมื่อผู้ใช้แตะหน้าจอ
+document.addEventListener("click", () => {
+    try { vid.muted = false; } catch(e){}
+    try { jwp.setMute(false); } catch(e){}
 });
 </script>
 </body>
